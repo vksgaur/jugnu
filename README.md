@@ -1,0 +1,19 @@
+# Jugnu: read, think, wonder
+
+A quiet, screen-time-friendly learning app for a reader of about 7 to 9. Each day a tree has four lanterns to light: a story, a word activity, a number activity, and something to wonder about, solve or write.
+
+- Plain HTML, CSS and JavaScript. No build step, accounts, ads or tracking.
+- Progress and writing are saved only in the browser being used. Voice recordings are never saved.
+- Works offline after the first visit once it is hosted, and can be added to the Home Screen.
+
+**Run it:** `python3 -m http.server 8421`, then open http://localhost:8421
+
+**Add stories, words, spellings and questions:** edit `js/content.js`. The first answer is always the right one, and `ev` must match the story text exactly.
+
+**After any change to a hosted copy:** raise the number in `CACHE` at the top of `sw.js`.
+
+## Why it works this way
+
+- Predicting, questioning, clarifying, inferring and retelling come from the US Institute of Education Sciences guide on reading comprehension, which rates teaching these strategies as having strong evidence.
+- Number facts come a few at a time, return after longer gaps, and show a picture and a strategy when missed. There is no timer: research supports timed practice only once a child is already accurate.
+- Few rewards and no distracting extras, because those pull children away from the learning. The story ends with something to tell a real person.
