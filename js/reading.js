@@ -7,11 +7,7 @@ function shelf() {
   $$(".bookc", st).forEach(b => b.onclick = () => go("#/story/" + b.dataset.id));
 }
 
-function storyHTML(text, words, ev) {
-  let t = esc(text); if (ev) t = t.replace(esc(ev), m => `<mark>${m}</mark>`);
-  if (words) words.forEach(w => t = t.replace(new RegExp(`\\b(${w})\\b`, "i"), `<button class="w" data-w="${w}">$1</button>`));
-  return t;
-}
+function storyHTML(text, ev) { const t = esc(text); return ev ? t.replace(esc(ev), m => `<mark>${m}</mark>`) : t; }
 function story(id) {
   const s = STORIES.find(x => x.id === id); if (!s) return go("#/stories");
   let p = 0, reading = false, rec = null, clip = null, gen = 0;
@@ -21,15 +17,16 @@ function story(id) {
     cleanup(); Voice.stop();
     const st = screen(s.title, s.c);
     $("#pips").textContent = `Page ${p + 1} of ${s.pages.length}`;
-    st.innerHTML = `<article class="page"><div class="cover emo" aria-hidden="true">${s.pic}</div><p class="txt" id="txt">${storyHTML(s.pages[p], s.words)}</p><div class="mean" id="mean" role="status" hidden></div></article>
+    st.innerHTML = `<article class="page"><div class="cover emo" aria-hidden="true">${s.pic}</div><p class="txt" id="txt">${tapText(s.pages[p], s.words)}</p></article><p class="sub">New word? Tap it to hear it, see what it means, and keep it.</p>
       <div class="tools"><button class="chip" id="rd">${I.ear}Read to me</button><button class="chip" id="rc">${I.mic}Record me</button><button class="chip" id="pl" hidden>${I.play}Hear myself</button></div>
       <div class="row">${p ? `<button class="btn plain" id="pv">Page back</button>` : ""}<button class="btn" id="nx">${p + 1 < s.pages.length ? "Turn the page" : "I finished reading"}</button></div>`;
-    $$(".w", st).forEach(b => b.onclick = () => { const w = b.dataset.w, m = $("#mean"); m.hidden = false; m.innerHTML = `<b>${w}</b> ${WORDS[w][0]} ${hear(w + ". " + WORDS[w][0], "Hear")}`; });
+    const tap = e => { const t = e.target.closest(".t"); if (t && !reading && (e.type === "click" || e.key === "Enter")) wordSheet(t.dataset.w, s.id); };
+    $("#txt").onclick = tap; $("#txt").onkeydown = tap;
     $("#rd").onclick = async () => {
       if (reading) { reading = false; gen++; Voice.stop(); return page(); }
-      if (!window.speechSynthesis) return; reading = true; const my = ++gen; $("#rd").innerHTML = I.stop + "Stop";
+      if (!window.speechSynthesis) return; reading = true; const my = ++gen; $("#feed").className = "feed"; $("#rd").innerHTML = I.stop + "Stop";
       const parts = s.pages[p].match(/[^.!?]+[.!?]+[”’]?\s*|[^.!?]+$/g);
-      for (let k = 0; k < parts.length && my === gen; k++) { $("#txt").innerHTML = parts.map((x, j) => j === k ? `<mark>${esc(x)}</mark>` : esc(x)).join(""); await Voice.say(parts[k]); }
+      for (let k = 0; k < parts.length && my === gen; k++) { $("#txt").innerHTML = parts.map((x, j) => j === k ? `<mark>${tapText(x)}</mark>` : tapText(x)).join(""); await Voice.say(parts[k]); }
       if (my === gen) page();
     };
     $("#rc").onclick = async () => {
@@ -56,7 +53,7 @@ function story(id) {
   function questions() {
     const items = s.qs.map(q => (st, c) => {
       st.innerHTML = `<p class="sub">${{ find: "Find it in the story", think: "Work it out from the clues", word: "What does the word mean?" }[q.t]}</p><h2 class="ask">${q.q}</h2><div class="answers" id="an"></div><button class="chip" id="lk">${I.stories}Look back at the story</button><div id="lb"></div>`;
-      const look = ev => $("#lb").innerHTML = `<div class="page small">${s.pages.map(t => `<p class="txt">${storyHTML(t, null, ev)}</p>`).join("")}</div>`;
+      const look = ev => $("#lb").innerHTML = `<div class="page small">${s.pages.map(t => `<p class="txt">${storyHTML(t, ev)}</p>`).join("")}</div>`;
       $("#lk").onclick = () => $("#lb").innerHTML ? $("#lb").innerHTML = "" : look();
       choices($("#an"), q.a, c, { hint: () => { look(q.ev); setTimeout(() => $("#lb mark")?.scrollIntoView({ block: "center" })); return "Good readers look back. Read the bright part again, then choose."; }, yes: q.t === "find" ? "" : `The clue was: “${q.ev.replace(/[“”]/g, "")}”` });
     });
