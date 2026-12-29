@@ -3,9 +3,10 @@ const ACTS = {
   stories: ["Stories", "#a23b5a", shelf], mine: ["My words", "#1a6a78", myWords], words: ["Word power", "#b5521b", words], spelling: ["Spelling", "#2b4f91", spelling], sentences: ["Sentences", "#6b3f8f", sentences], writing: ["My writing", "#a34a5e", writing],
   facts: ["Number facts", "#1d5fa0", facts], line: ["Number line", "#1b7a5a", numline], sums: ["Story sums", "#9a4a12", sums], clock: ["Clock", "#4a4a94", clock], money: ["Shop", "#a03a6a", shop],
   india: ["States of India", "#b4531a", () => atlas("india")], world: ["World capitals", "#1f6f8f", () => atlas("world")],
+  jigsaw: ["Jigsaws", "#a8326b", jigsaw],
   code: ["Firefly code", "#38407f", code], sudoku: ["Picture sudoku", "#2c6e63", sudoku], wonder: ["Wonder", "#8a5a00", wonder]
 };
-const GROUPS = [["Reading and writing", ["stories", "mine", "words", "spelling", "sentences", "writing"]], ["Numbers", ["facts", "line", "sums", "clock", "money"]], ["Our world", ["india", "world"]], ["Puzzles and wonder", ["code", "sudoku", "wonder"]]];
+const GROUPS = [["Reading and writing", ["stories", "mine", "words", "spelling", "sentences", "writing"]], ["Numbers", ["facts", "line", "sums", "clock", "money"]], ["Our world", ["india", "world"]], ["Puzzles and wonder", ["jigsaw", "code", "sudoku", "wonder"]]];
 function todayPlan() {
   const d = dayNo(); if (S.today?.d === d) return S.today;
   const s = nextStory(), of = a => a[d % a.length], w = dueWords().length >= 4 ? "mine" : of(["words", "spelling", "words", "sentences"]), n = of(["facts", "sums", "facts", "line", "facts", "clock", "facts", "money"]), t = of(["wonder", "india", "code", "world", "writing", "india", "sudoku"]);
@@ -50,7 +51,7 @@ function grownups() {
 
 function route() {
   leave(); const [, a, b] = location.hash.split("/");
-  if (a === "story") story(b); else if (a === "grownups") gate(); else if (Object.hasOwn(ACTS, a || "")) ACTS[a][2](); else home();
+  if (a === "story") story(b); else if (a === "grownups") gate(); else if (Object.hasOwn(ACTS, a || "")) ACTS[a][2](b); else home();
 }
 addEventListener("hashchange", route); route();
 if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});

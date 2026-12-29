@@ -12,6 +12,8 @@ She can tap any word in a story to hear it, see its meaning and keep it. Kept wo
 
 **States of India** and **World capitals** teach four new places at a time, then ask about them in different ways. The facts are in `js/places.js` and were checked in December 2026.
 
+**Jigsaws** come in 24, 36, 48, 60 and 100 pieces. The ten pictures are drawn by `js/pictures.js` and change every time one is finished. Family photos can be puzzles too; they are kept only in the browser's database on that device.
+
 **Add stories, words, spellings and questions:** edit `js/content.js`. The first answer is always the right one, and `ev` must match the story text exactly.
 
 **After any change to a hosted copy:** raise the number in `CACHE` at the top of `sw.js`.
