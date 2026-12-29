@@ -2,12 +2,13 @@
 const ACTS = {
   stories: ["Stories", "#a23b5a", shelf], mine: ["My words", "#1a6a78", myWords], words: ["Word power", "#b5521b", words], spelling: ["Spelling", "#2b4f91", spelling], sentences: ["Sentences", "#6b3f8f", sentences], writing: ["My writing", "#a34a5e", writing],
   facts: ["Number facts", "#1d5fa0", facts], line: ["Number line", "#1b7a5a", numline], sums: ["Story sums", "#9a4a12", sums], clock: ["Clock", "#4a4a94", clock], money: ["Shop", "#a03a6a", shop],
+  india: ["States of India", "#b4531a", () => atlas("india")], world: ["World capitals", "#1f6f8f", () => atlas("world")],
   code: ["Firefly code", "#38407f", code], sudoku: ["Picture sudoku", "#2c6e63", sudoku], wonder: ["Wonder", "#8a5a00", wonder]
 };
-const GROUPS = [["Reading and writing", ["stories", "mine", "words", "spelling", "sentences", "writing"]], ["Numbers", ["facts", "line", "sums", "clock", "money"]], ["Puzzles and wonder", ["code", "sudoku", "wonder"]]];
+const GROUPS = [["Reading and writing", ["stories", "mine", "words", "spelling", "sentences", "writing"]], ["Numbers", ["facts", "line", "sums", "clock", "money"]], ["Our world", ["india", "world"]], ["Puzzles and wonder", ["code", "sudoku", "wonder"]]];
 function todayPlan() {
   const d = dayNo(); if (S.today?.d === d) return S.today;
-  const s = nextStory(), of = a => a[d % a.length], w = dueWords().length >= 4 ? "mine" : of(["words", "spelling", "words", "sentences"]), n = of(["facts", "sums", "facts", "line", "facts", "clock", "facts", "money"]), t = of(["wonder", "code", "writing", "sudoku", "code"]);
+  const s = nextStory(), of = a => a[d % a.length], w = dueWords().length >= 4 ? "mine" : of(["words", "spelling", "words", "sentences"]), n = of(["facts", "sums", "facts", "line", "facts", "clock", "facts", "money"]), t = of(["wonder", "india", "code", "world", "writing", "india", "sudoku"]);
   S.today = { d, done: [], stops: [{ a: "stories", h: "#/story/" + s.id, t: s.title }, ...[w, n, t].map(a => ({ a, h: "#/" + a, t: ACTS[a][0] }))] }; save(); return S.today;
 }
 function home() {
@@ -32,11 +33,11 @@ function gate() {
 function grownups() {
   const st = screen("Grown-ups", "#33424a"), t = dayNo(), week = Array.from({ length: 7 }, (_, i) => t - 6 + i), cnt = d => S.log.filter(l => l.d === d).length, mx = Math.max(4, ...week.map(cnt));
   const row = k => { const l = S.log.filter(x => x.a === k), r = l.filter(x => x.total).slice(-5), p = r.length ? Math.round(100 * r.reduce((a, x) => a + x.right, 0) / r.reduce((a, x) => a + x.total, 0)) : null; return `<tr><td>${ACTS[k][0]}</td><td>${l.length}</td><td>${p === null ? "–" : p + "%"}</td></tr>`; };
-  const weak = (s, f) => Object.entries(S[s]).filter(([, v]) => v.b === 0).map(([k]) => f(k)).slice(0, 14).join(", "), W = weak("words", x => x), P = weak("spell", x => x), F = weak("facts", x => x.replace("x", " × ").replace("+", " + ").replace("-", " − "));
+  const weak = (s, f) => Object.entries(S[s]).filter(([, v]) => v.b === 0).map(([k]) => f(k)).slice(0, 14).join(", "), W = weak("words", x => x), P = weak("spell", x => x), G = weak("places", x => x.split(":")[1]), F = weak("facts", x => x.replace("x", " × ").replace("+", " + ").replace("-", " − "));
   const lastS = STORIES.filter(s => S.read[s.id]).sort((a, b) => S.read[b.id].d - S.read[a.id].d).slice(0, 3);
   st.innerHTML = `<div class="gu"><section><h2>This week</h2><div class="week">${week.map(d => `<div><span style="height:${cnt(d) / mx * 80}px"></span><b>${cnt(d)}</b><small>${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(d + 4) % 7]}</small></div>`).join("")}</div><p>Activities finished each day. Four short ones are plenty, about 20 minutes.</p></section>
     <section><h2>How it is going</h2><table><thead><tr><th>Activity</th><th>Times</th><th>Right first try</th></tr></thead><tbody>${Object.keys(ACTS).map(row).join("")}</tbody></table><p>The last column covers the latest five rounds. Around 80% is a good place for learning. Always 100% means it is time for something harder.</p></section>
-    <section><h2>To practise</h2><p><b>New words kept from reading:</b> ${kept().slice(-20).map(w => esc(cap(w))).join(", ") || "none yet"}</p><p><b>Number facts:</b> ${F || "nothing right now"}</p><p><b>Word meanings:</b> ${W || "nothing right now"}</p><p><b>Spellings:</b> ${P || "nothing right now"}</p></section>
+    <section><h2>To practise</h2><p><b>New words kept from reading:</b> ${kept().slice(-20).map(w => esc(cap(w))).join(", ") || "none yet"}</p><p><b>Number facts:</b> ${F || "nothing right now"}</p><p><b>Word meanings:</b> ${W || "nothing right now"}</p><p><b>Spellings:</b> ${P || "nothing right now"}</p><p><b>Capitals of:</b> ${G || "nothing right now"}</p></section>
     <section><h2>Talk about it</h2>${lastS.length ? lastS.map(s => `<p><b>${s.title}:</b> ${s.talk}</p>`).join("") : "<p>After the first story, questions to ask at dinner will appear here.</p>"}</section>
     <section><h2>Settings</h2><label class="fld">Name on the tree<input id="nm" maxlength="20" autocomplete="off"></label><label class="fld">Story length to suggest<select id="lv">${["Short", "Longer", "Longest"].map((x, i) => `<option value="${i + 1}" ${S.level === i + 1 ? "selected" : ""}>${x}</option>`).join("")}</select></label>
       <fieldset><legend>Times tables to practise</legend>${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<label class="tick"><input type="checkbox" class="tb" id="tb${n}" value="${n}" ${S.tables.includes(n) ? "checked" : ""}>${n}</label>`).join("")}</fieldset><label class="tick"><input type="checkbox" id="snd" ${S.sound ? "checked" : ""}>Sound effects</label><p id="gmsg" role="status"></p></section>

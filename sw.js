@@ -1,6 +1,6 @@
 /* Opens instantly and offline; fetches updates in the background for next time. */
-const CACHE = "jugnu-app-2";
-const FILES = ["./", "index.html", "style.css", "manifest.webmanifest", "js/content.js", "js/glossary.js", "js/core.js", "js/reading.js", "js/mywords.js", "js/numbers.js", "js/thinking.js", "js/main.js", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "jugnu-app-3";
+const FILES = ["./", "index.html", "style.css", "manifest.webmanifest", "js/content.js", "js/glossary.js", "js/core.js", "js/reading.js", "js/mywords.js", "js/numbers.js", "js/places.js", "js/thinking.js", "js/main.js", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("jugnu-app-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

@@ -10,6 +10,8 @@ A quiet, screen-time-friendly learning app for a reader of about 7 to 9. Each da
 
 She can tap any word in a story to hear it, see its meaning and keep it. Kept words are coloured in every story, collect in **My words**, and come back as memory cards after longer and longer gaps. Meanings are in `js/glossary.js`.
 
+**States of India** and **World capitals** teach four new places at a time, then ask about them in different ways. The facts are in `js/places.js` and were checked in December 2026.
+
 **Add stories, words, spellings and questions:** edit `js/content.js`. The first answer is always the right one, and `ev` must match the story text exactly.
 
 **After any change to a hosted copy:** raise the number in `CACHE` at the top of `sw.js`.
