@@ -12,6 +12,8 @@ She can tap any word in a story to hear it, see its meaning and keep it. Kept wo
 
 **States of India** and **World capitals** teach four new places at a time, then ask about them in different ways. The facts are in `js/places.js` and were checked in December 2026.
 
+**Map of India** has a puzzle of the 36 states and union territories, a train that can only cross shared borders, and a hunt that lights up the map. Shapes in `js/indiamap.js` are simplified from the [States map](https://github.com/datameet/maps/tree/master/States) by the DataMeet India community, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 **Jigsaws** come in 24, 36, 48, 60 and 100 pieces. The ten pictures are drawn by `js/pictures.js` and change every time one is finished. Family photos can be puzzles too; they are kept only in the browser's database on that device.
 
 **Add stories, words, spellings and questions:** edit `js/content.js`. The first answer is always the right one, and `ev` must match the story text exactly.

@@ -7,7 +7,7 @@ const mixed = a => { let b; do b = shuffle(a); while (a.length > 1 && b.every((x
 const dayNo = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 
 const KEY = "jugnu";
-const S = Object.assign({ name: "", sound: true, level: 1, tables: [2, 5, 10], fireflies: 0, read: {}, facts: {}, words: {}, mine: {}, places: {}, jig: { now: {}, done: {}, photos: [], size: 36, ghost: false }, spell: {}, log: [], writing: [], code: 0, wonder: 0, today: null },
+const S = Object.assign({ name: "", sound: true, level: 1, tables: [2, 5, 10], fireflies: 0, read: {}, facts: {}, words: {}, mine: {}, places: {}, jig: { now: {}, done: {}, photos: [], size: 36, ghost: false }, map: { pz: {}, trips: 0, lines: true }, where: {}, spell: {}, log: [], writing: [], code: 0, wonder: 0, today: null },
   (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { return false; } };
 
@@ -57,6 +57,7 @@ const I = {
   back: svg('<path d="M15 5l-7 7 7 7"/>'), ear: svg('<path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 010 6M19.5 6a8 8 0 010 12"/>'), stop: svg('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),
   shut: svg('<path d="M6 6l12 12M18 6L6 18"/>'), mine: svg('<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2h-3M9.5 11.5l1 2 2 .3-1.500 1.400.4 2.100-1.900-1-1.900 1 .4-2.100L6.500 13.800l2-.3z"/>'),
   india: svg('<path d="M12 21c-5-6-7-9-7-12a7 7 0 0114 0c0 3-2 6-7 12z"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/>'), world: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>'),
+  map: svg('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'),
   jigsaw: svg('<path d="M4 8h4.5c-1.5-4 5-4 3.5 0H17v4.5c4-1.5 4 5 0 3.5V21H4v-4.5c3.5 1.5 3.5-5 0-3.5z"/>'), plus: svg('<path d="M12 5v14M5 12h14"/>'),
   mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'), play: svg('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'), del: svg('<path d="M9 5h11v14H9l-6-7zM12 9l5 6M17 9l-5 6"/>'), grown: svg('<circle cx="9" cy="7" r="3.500"/><path d="M3 20c0-5 3-7 6-7s6 2 6 7M18 11a2.500 2.500 0 100-5M18 14c2 0 3.500 2 3.500 6"/>'),
   stories: svg('<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'), words: svg('<path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5"/>'), spelling: svg('<rect x="2.500" y="8" width="8" height="9" rx="1.500"/><rect x="13.500" y="6" width="8" height="9" rx="1.500"/><path d="M5 14l1.500-4L8 14M16.500 8.500v4h2"/>'),
